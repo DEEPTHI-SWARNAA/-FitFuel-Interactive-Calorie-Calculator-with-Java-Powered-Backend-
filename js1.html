@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calorie Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .calculator {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 320px;
+      transition: transform 0.3s ease;
+    }
+
+    .calculator:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      text-align: center;
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #c2185b;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <h2>Calorie Calculator</h2>
+
+  <label for="gender">Gender:</label>
+  <select id="gender">
+    <option value="">Select</option>
+    <option value="M">Male</option>
+    <option value="F">Female</option>
+  </select>
+
+  <label for="age">Age (years):</label>
+  <input type="number" id="age" min="1">
+
+  <label for="weight">Weight (kg):</label>
+  <input type="number" id="weight" min="1">
+
+  <label for="height">Height (cm):</label>
+  <input type="number" id="height" min="1">
+
+  <label for="activity">Activity Level:</label>
+  <select id="activity">
+    <option value="">Select</option>
+    <option value="sedentary">Sedentary</option>
+    <option value="moderate">Moderate</option>
+    <option value="active">Active</option>
+  </select>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculate() {
+    const gender = document.getElementById('gender').value;
+    const age = parseInt(document.getElementById('age').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const activity = document.getElementById('activity').value;
+    const resultDiv = document.getElementById('result');
+
+    if (!gender || !age || !weight || !height || !activity) {
+      resultDiv.innerHTML = "Please fill in all fields.";
+      return;
+    }
+
+    let bmr;
+    if (gender === "M") {
+      bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+    } else {
+      bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+    }
+
+    let multiplier = 1.2;
+    if (activity === "moderate") {
+      multiplier = 1.55;
+    } else if (activity === "active") {
+      multiplier = 1.725;
+    }
+
+    const calorieNeeds = bmr * multiplier;
+
+    resultDiv.innerHTML = `
+      BMR: ${bmr.toFixed(0)} calories/day<br>
+      Daily Calorie Needs: ${calorieNeeds.toFixed(0)} calories/day
+    `;
+  }
+</script>
+
+</body>
+</html>
